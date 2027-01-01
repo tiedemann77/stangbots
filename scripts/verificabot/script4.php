@@ -162,7 +162,7 @@ $textkey = "|}";
 
 foreach ($opencases as $key => $value) {
 
-  if(!preg_match("/{{Wikipédia:Pedidos a verificadores\/Listar\|$value\|.{1,}/",$contentBase)){
+  if(!preg_match("/{{Wikipédia:Pedidos a verificadores\/Listar\|" . preg_quote($value,"/") . "\|.{1,}/",$contentBase)){
     $textkey = "{{Wikipédia:Pedidos a verificadores/Listar|" . $value . "|~~~~~  <small>(inserido por VerificaBot)<small>}}
 " . $textkey;
   }

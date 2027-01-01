@@ -135,7 +135,7 @@ function removingRecentList($olderCases, $recentsContent){
   foreach ($olderCases as $key => $value) {
 
     // Remove o caso antigo
-    $newrecentsContent = preg_replace("/{{Wikipédia:Pedidos a verificadores\/ListarArquivo\|$value[0]\|$value[1]\|$value[2]/",NULL,$newrecentsContent);
+    $newrecentsContent = preg_replace("/{{Wikipédia:Pedidos a verificadores\/ListarArquivo\|" . preg_quote("$value[0]|$value[1]|$value[2]","/") . "/",NULL,$newrecentsContent);
 
   }
 
